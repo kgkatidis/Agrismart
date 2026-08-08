@@ -5,10 +5,11 @@
   "siteUrl": "https://kgkatidis.github.io",
   "basePath": "/Agrismart",
   "locale": "el_GR",
+  "ownerName": "Πασχάλης Μπάρλας",
   "contactEmail": "info@agrismart.gr",
-  "contactPhone": "+30 2541 000000",
+  "contactPhone": "+30 694 366 4885",
   "address": {
-    "street": "",
+    "street": "Μυρωδάτο",
     "city": "Ξάνθη",
     "postalCode": "67100",
     "region": "Ανατολική Μακεδονία και Θράκη",

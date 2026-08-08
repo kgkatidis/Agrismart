@@ -349,8 +349,10 @@
   function renderSettings() {
     var s = state.site;
     settingsForm.innerHTML = `
+      <div class="form-row"><label>Υπεύθυνος / Ιδιοκτήτης</label><input type="text" id="setOwner" value="${s.ownerName || ''}"></div>
       <div class="form-row"><label>Email επικοινωνίας</label><input type="email" id="setEmail" value="${s.contactEmail || ''}"></div>
       <div class="form-row"><label>Τηλέφωνο</label><input type="text" id="setPhone" value="${s.contactPhone || ''}"></div>
+      <div class="form-row"><label>Οδός / Οικισμός</label><input type="text" id="setStreet" value="${s.address.street || ''}"></div>
       <div class="form-row"><label>Πόλη έδρας</label><input type="text" id="setCity" value="${s.address.city || ''}"></div>
       <div class="form-row"><label>Ταχ. Κώδικας</label><input type="text" id="setPostal" value="${s.address.postalCode || ''}"></div>
       <div class="form-row full"><label>Περιοχή εξυπηρέτησης</label><input type="text" id="setArea" value="${s.areaServed || ''}"></div>
@@ -360,8 +362,10 @@
   }
 
   saveSettingsBtn.addEventListener('click', function () {
+    state.site.ownerName = document.getElementById('setOwner').value.trim();
     state.site.contactEmail = document.getElementById('setEmail').value.trim();
     state.site.contactPhone = document.getElementById('setPhone').value.trim();
+    state.site.address.street = document.getElementById('setStreet').value.trim();
     state.site.address.city = document.getElementById('setCity').value.trim();
     state.site.address.postalCode = document.getElementById('setPostal').value.trim();
     state.site.areaServed = document.getElementById('setArea').value.trim();

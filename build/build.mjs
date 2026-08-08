@@ -146,13 +146,13 @@ function renderFooter() {
       <ul class="contact-list">
         <li><a href="tel:${escapeHtml(site.contactPhone.replace(/\s/g, ''))}">${escapeHtml(site.contactPhone)}</a></li>
         <li><a href="mailto:${escapeHtml(site.contactEmail)}">${escapeHtml(site.contactEmail)}</a></li>
-        <li>${escapeHtml(site.address.city)}, ${escapeHtml(site.address.region)}</li>
+        <li>${escapeHtml([site.address.street, site.address.city].filter(Boolean).join(', '))}, ${escapeHtml(site.address.region)}</li>
         <li>${escapeHtml(site.areaServed)}</li>
       </ul>
     </div>
   </div>
   <div class="container footer-bottom">
-    <p>&copy; ${YEAR} ${escapeHtml(site.siteName)}. Με επιφύλαξη παντός δικαιώματος.</p>
+    <p>&copy; ${YEAR} ${escapeHtml(site.siteName)}${site.ownerName ? ' — ' + escapeHtml(site.ownerName) : ''}. Με επιφύλαξη παντός δικαιώματος.</p>
   </div>
 </footer>`;
 }
@@ -208,11 +208,13 @@ function buildHome() {
     email: site.contactEmail,
     address: {
       '@type': 'PostalAddress',
+      streetAddress: site.address.street || undefined,
       addressLocality: site.address.city,
       postalCode: site.address.postalCode,
       addressRegion: site.address.region,
       addressCountry: site.address.country,
     },
+    founder: site.ownerName ? { '@type': 'Person', name: site.ownerName } : undefined,
     areaServed: 'GR',
   };
 
@@ -450,9 +452,10 @@ function buildContactPage() {
     <div class="contact-info">
       <h2>Στοιχεία Επικοινωνίας</h2>
       <ul class="contact-list">
+        ${site.ownerName ? `<li><strong>Υπεύθυνος:</strong> ${escapeHtml(site.ownerName)}</li>` : ''}
         <li><strong>Τηλέφωνο:</strong> <a href="tel:${escapeHtml(site.contactPhone.replace(/\s/g, ''))}">${escapeHtml(site.contactPhone)}</a></li>
         <li><strong>Email:</strong> <a href="mailto:${escapeHtml(site.contactEmail)}">${escapeHtml(site.contactEmail)}</a></li>
-        <li><strong>Έδρα:</strong> ${escapeHtml(site.address.city)}, ${escapeHtml(site.address.region)}</li>
+        <li><strong>Έδρα:</strong> ${escapeHtml([site.address.street, site.address.city].filter(Boolean).join(', '))}, ${escapeHtml(site.address.region)}</li>
         <li><strong>Εξυπηρέτηση:</strong> ${escapeHtml(site.areaServed)}</li>
       </ul>
     </div>
