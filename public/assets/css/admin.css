@@ -1,0 +1,64 @@
+.admin-main { padding: 2.5rem 1.25rem 4rem; max-width: 960px; }
+.admin-panel { background: var(--white); }
+.admin-steps { padding-left: 1.2rem; margin: 0 0 1.5rem; }
+.admin-steps li { margin-bottom: 0.4rem; color: var(--gray-700); }
+.admin-owner-repo { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+code {
+  background: var(--gray-100);
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+.admin-topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 0.75rem; }
+.admin-tabs { display: flex; gap: 0.5rem; }
+
+.admin-status {
+  padding: 0.7rem 1rem;
+  border-radius: 6px;
+  background: var(--green-100);
+  color: var(--green-900);
+  font-weight: 600;
+  margin-bottom: 1.25rem;
+}
+.admin-status.is-error { background: #fbe6e6; color: #7a2323; }
+.admin-status.is-loading { background: var(--gray-100); color: var(--gray-700); }
+
+.admin-actions { display: flex; gap: 0.75rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+
+.admin-products-list { display: flex; flex-direction: column; gap: 1.25rem; }
+.admin-product-row {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 1.25rem;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  background: var(--gray-100);
+}
+.admin-product-media { display: flex; flex-direction: column; gap: 0.5rem; }
+.admin-product-thumb {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--gray-200);
+  background: var(--white);
+}
+.admin-upload-btn { text-align: center; cursor: pointer; }
+.field-image-url { font-size: 0.8rem; padding: 0.4rem 0.5rem; border: 1px solid var(--gray-200); border-radius: 6px; }
+
+.admin-product-fields { display: flex; flex-direction: column; gap: 0.75rem; }
+.admin-fields-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem 1rem; }
+.admin-checkbox-row { justify-content: center; }
+.admin-checkbox-row label { display: flex; align-items: center; gap: 0.5rem; font-weight: 500; }
+.admin-delete-btn { align-self: flex-start; color: #a34141; border-color: #a34141; }
+.admin-delete-btn:hover { background: #fbe6e6; }
+
+.admin-settings-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; background: var(--gray-100); padding: 1.5rem; border-radius: var(--radius); border: 1px solid var(--gray-200); }
+.admin-settings-form .form-row.full { grid-column: 1 / -1; }
+
+@media (max-width: 640px) {
+  .admin-owner-repo, .admin-settings-form { grid-template-columns: 1fr; }
+  .admin-product-row { grid-template-columns: 1fr; }
+}

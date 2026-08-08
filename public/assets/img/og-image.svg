@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d3a24"/>
+      <stop offset="1" stop-color="#2f6b3c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1030" cy="150" r="220" fill="#ffffff" opacity="0.05"/>
+  <circle cx="120" cy="520" r="180" fill="#ffffff" opacity="0.05"/>
+  <g transform="translate(90,230)">
+    <circle cx="40" cy="40" r="40" fill="#e8f2ea"/>
+    <path d="M40 66c11-7 17-15 17-27a17 17 0 1 0-34 0c0 12 6 20 17 27Z" fill="#2f6b3c"/>
+    <circle cx="40" cy="33" r="7" fill="#c98a2c"/>
+  </g>
+  <text x="200" y="290" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="700" fill="#ffffff">Agrismart</text>
+  <text x="200" y="345" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#cfe2d2">GPS καθοδήγησης τρακτέρ · Smart Agriculture · Αυτοματισμοί</text>
+  <text x="200" y="385" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#c98a2c">Ξάνθη · Πανελλαδικά</text>
+</svg>

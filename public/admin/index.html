@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Πίνακας Διαχείρισης | Agrismart</title>
+<link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../">
+      <img src="../assets/img/logo.svg" alt="Agrismart" width="36" height="36">
+      <span>Agrismart · Admin</span>
+    </a>
+    <a class="btn btn-outline btn-small" href="../" target="_blank" rel="noopener">Προβολή site ↗</a>
+  </div>
+</header>
+
+<main class="container admin-main">
+
+  <section id="authGate" class="admin-panel">
+    <h1>Σύνδεση Διαχειριστή</h1>
+    <p>Ο πίνακας διαχείρισης κάνει απευθείας commit τις αλλαγές στο GitHub repo του site (<code>data/products.json</code> και <code>data/site.json</code>). Μετά από κάθε αποθήκευση, το site χτίζεται και ανανεώνεται αυτόματα σε 1-2 λεπτά.</p>
+    <p>Χρειάζεσαι ένα <strong>GitHub Personal Access Token</strong> με δικαίωμα εγγραφής στο repo:</p>
+    <ol class="admin-steps">
+      <li>Πήγαινε στο GitHub → <em>Settings → Developer settings → Fine-grained tokens → Generate new token</em>.</li>
+      <li>Repository access: επίλεξε μόνο το repo <strong id="repoNameHint">Agrismart</strong>.</li>
+      <li>Permissions: <strong>Contents → Read and write</strong>.</li>
+      <li>Δημιούργησε το token και επικόλλησέ το παρακάτω. Αποθηκεύεται μόνο τοπικά στον browser σου (localStorage), πουθενά αλλού.</li>
+    </ol>
+    <div class="form-row">
+      <label for="tokenInput">GitHub Token</label>
+      <input type="password" id="tokenInput" placeholder="github_pat_...">
+    </div>
+    <div class="admin-owner-repo">
+      <div class="form-row">
+        <label for="ownerInput">GitHub username / organization</label>
+        <input type="text" id="ownerInput" placeholder="π.χ. kgkatidis">
+      </div>
+      <div class="form-row">
+        <label for="repoInput">Repository</label>
+        <input type="text" id="repoInput" value="Agrismart">
+      </div>
+    </div>
+    <button class="btn btn-primary" id="connectBtn">Σύνδεση</button>
+    <p class="form-note" id="authError"></p>
+  </section>
+
+  <section id="adminApp" class="admin-panel" hidden>
+    <div class="admin-topbar">
+      <div class="admin-tabs">
+        <button class="filter-chip active" data-tab="products">Προϊόντα</button>
+        <button class="filter-chip" data-tab="settings">Ρυθμίσεις</button>
+      </div>
+      <button class="btn btn-outline btn-small" id="logoutBtn">Αποσύνδεση</button>
+    </div>
+
+    <p id="statusMsg" class="admin-status" hidden></p>
+
+    <div id="tabProducts" class="admin-tab">
+      <div class="admin-actions">
+        <button class="btn btn-primary" id="addProductBtn">+ Νέο προϊόν</button>
+        <button class="btn btn-primary" id="saveProductsBtn">Αποθήκευση αλλαγών προϊόντων</button>
+      </div>
+      <div id="productsList" class="admin-products-list"></div>
+    </div>
+
+    <div id="tabSettings" class="admin-tab" hidden>
+      <div class="admin-actions">
+        <button class="btn btn-primary" id="saveSettingsBtn">Αποθήκευση ρυθμίσεων</button>
+      </div>
+      <div id="settingsForm" class="admin-settings-form"></div>
+    </div>
+  </section>
+
+</main>
+
+<template id="productRowTemplate">
+  <article class="admin-product-row">
+    <div class="admin-product-media">
+      <img class="admin-product-thumb" src="" alt="">
+      <label class="btn btn-small btn-outline admin-upload-btn">
+        Αλλαγή φωτο
+        <input type="file" accept="image/*" class="field-image-file" hidden>
+      </label>
+      <input type="text" class="field-image-url" placeholder="ή URL εικόνας">
+    </div>
+    <div class="admin-product-fields">
+      <div class="admin-fields-grid">
+        <div class="form-row">
+          <label>Όνομα</label>
+          <input type="text" class="field-name">
+        </div>
+        <div class="form-row">
+          <label>Κατηγορία</label>
+          <select class="field-category"></select>
+        </div>
+        <div class="form-row">
+          <label>SKU</label>
+          <input type="text" class="field-sku">
+        </div>
+        <div class="form-row">
+          <label>Τιμή (€, κενό = κατόπιν επικοινωνίας)</label>
+          <input type="number" step="0.01" class="field-price">
+        </div>
+        <div class="form-row">
+          <label>Απόθεμα (κενό = κατόπιν παραγγελίας)</label>
+          <input type="number" step="1" class="field-stock">
+        </div>
+        <div class="form-row admin-checkbox-row">
+          <label><input type="checkbox" class="field-featured"> Προβολή στην αρχική (featured)</label>
+        </div>
+      </div>
+      <div class="form-row">
+        <label>Σύντομη περιγραφή</label>
+        <input type="text" class="field-short-desc">
+      </div>
+      <div class="form-row">
+        <label>Αναλυτική περιγραφή (μία παράγραφος ανά γραμμή)</label>
+        <textarea class="field-desc" rows="4"></textarea>
+      </div>
+      <button class="btn btn-outline btn-small admin-delete-btn">Διαγραφή προϊόντος</button>
+    </div>
+  </article>
+</template>
+
+<script src="../assets/js/admin.js" defer></script>
+</body>
+</html>

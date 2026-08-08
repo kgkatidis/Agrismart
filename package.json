@@ -1,0 +1,10 @@
+{
+  "name": "agrismart",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Agrismart — GPS καθοδήγησης τρακτέρ, Smart Agriculture, αυτοματισμοί, εγκατάσταση & εκπαίδευση. Ξάνθη, πανελλαδικά.",
+  "scripts": {
+    "build": "node build/build.mjs"
+  }
+}

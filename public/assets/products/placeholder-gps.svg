@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <rect width="400" height="300" fill="#e8f2ea"/>
+  <circle cx="330" cy="55" r="70" fill="#d5e8d9"/>
+  <g stroke="#2f6b3c" stroke-width="3" fill="none">
+    <path d="M60 220 L340 220" stroke-width="4"/>
+    <path d="M100 220 L100 150 L140 150 L140 220" fill="#ffffff"/>
+    <circle cx="120" cy="120" r="26" fill="#ffffff"/>
+    <path d="M120 94 L120 70 M108 82 L94 68 M132 82 L146 68" />
+  </g>
+  <circle cx="120" cy="120" r="6" fill="#c98a2c"/>
+  <path d="M180 205 h150 l-14 -55 h-40 v-25 h-40 v25 h-40 z" fill="#3a8148"/>
+  <circle cx="205" cy="215" r="14" fill="#1d3a24"/>
+  <circle cx="305" cy="215" r="14" fill="#1d3a24"/>
+  <text x="200" y="270" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#2f6b3c">GPS Καθοδήγησης</text>
+</svg>
